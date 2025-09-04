@@ -1,0 +1,160 @@
+lista-compras.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping List 🛒</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4ff, #e3fcef);
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  .input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+  button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #1e4fc6;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead {
+    background: #f9fafb;
+  }
+  th, td {
+    padding: 12px;
+    text-align: left;
+  }
+  tr:nth-child(even) {
+    background: #f3f4f6;
+  }
+  .done {
+    text-decoration: line-through;
+    color: gray;
+  }
+  .actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 8px;
+  }
+  .actions .delete {
+    color: red;
+  }
+  .actions .check {
+    color: green;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 Shopping List</h1>
+    <div class="input-area">
+      <input type="text" id="itemInput" placeholder="Add a new item...">
+      <button onclick="addItem()">Add</button>
+    </div>
+    <table id="shoppingTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<script>
+  const input = document.getElementById('itemInput');
+  const tableBody = document.querySelector('#shoppingTable tbody');
+
+  function addItem() {
+    const itemText = input.value.trim();
+    if (itemText === '') return;
+
+    const row = document.createElement('tr');
+
+    const itemCell = document.createElement('td');
+    itemCell.textContent = itemText;
+
+    const actionCell = document.createElement('td');
+    actionCell.classList.add('actions');
+
+    // Check button
+    const checkBtn = document.createElement('button');
+    checkBtn.innerHTML = '✅';
+    checkBtn.classList.add('check');
+    checkBtn.onclick = () => {
+      itemCell.classList.toggle('done');
+    };
+
+    // Delete button
+    const deleteBtn = document.createElement('button');
+    deleteBtn.innerHTML = '❌';
+    deleteBtn.classList.add('delete');
+    deleteBtn.onclick = () => {
+      row.remove();
+    };
+
+    actionCell.appendChild(checkBtn);
+    actionCell.appendChild(deleteBtn);
+
+    row.appendChild(itemCell);
+    row.appendChild(actionCell);
+
+    tableBody.appendChild(row);
+
+    input.value = '';
+    input.focus();
+  }
+
+  // Press Enter to add item
+  input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      addItem();
+    }
+  });
+</script>
+</body>
+</html>
+
